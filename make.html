@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POPPYJAM ✦ make your own</title>
+  <meta name="description" content="You found the secret page. What a poppyjam pack actually is, how to build your own character for free, and how to install it in the app." />
+
+  <!-- open graph -->
+  <meta property="og:title" content="POPPYJAM ✦ make your own" />
+  <meta property="og:description" content="What a poppyjam pack is, how to build your own character for free, and how to install it." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://poppyjam.com/make.html" />
+  <meta property="og:image" content="/assets/poppyjam-white.png" />
+
+  <link rel="icon" type="image/png" href="/assets/tiny-logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Space+Grotesk:wght@400;500;700&family=Silkscreen&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    /* ===== make.html — one quiet readable column, same shape as privacy.html/terms.html's
+       .pv shell (own local rules, not in style.css — every doc-style page carries its own copy).
+       .mk is this page's copy of that pattern, plus a few bits for code + the konami keys. ===== */
+    .mk{ max-width:720px; margin:0 auto; padding:90px 24px 90px; }
+    .mk__back{ position:fixed; top:18px; left:20px; z-index:6; font-family:var(--font-pixel); font-size:.62rem; letter-spacing:1px; color:var(--cyan); text-decoration:none; }
+    .mk__back:hover{ color:var(--pink-soft); }
+    .mk__badge{ display:inline-block; font-family:var(--font-pixel); font-size:.6rem; letter-spacing:1.5px;
+      color:var(--cyan); border:2px solid rgba(127,232,224,.4); border-radius:999px; padding:5px 12px;
+      margin-bottom:18px; background:rgba(127,232,224,.06); text-transform:uppercase; }
+    .mk h1{ font-family:var(--font-display); font-weight:700; font-size:clamp(1.9rem,4.5vw,2.8rem); line-height:1.1;
+      background:var(--holo); background-size:300% 300%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:huemove 8s linear infinite; }
+    .mk__lede{ margin-top:18px; color:rgba(255,255,255,.82); font-size:1.06rem; line-height:1.7; }
+    .mk h2{ margin-top:48px; font-family:var(--font-display); font-weight:700; font-size:1.25rem; color:var(--pink-soft); }
+    .mk h2 .mk__num{ color:var(--cyan); margin-right:8px; }
+    .mk p, .mk li{ margin-top:12px; color:rgba(255,255,255,.78); line-height:1.7; }
+    .mk ol{ padding-left:22px; margin-top:14px; }
+    .mk ol li{ margin-top:14px; padding-left:2px; }
+    .mk ul{ padding-left:22px; margin-top:4px; }
+    .mk li{ margin-top:8px; }
+    .mk b{ color:#fff; }
+    .mk a{ color:var(--cyan); }
+    .mk a:hover{ color:var(--pink-soft); }
+    .mk code{ font-family:var(--font-pixel); font-size:.62rem; background:rgba(255,255,255,.08); border-radius:6px; padding:2px 6px; white-space:nowrap; }
+    .mk__card{ margin-top:14px; padding:16px 18px; border-radius:14px; background:rgba(20,20,60,.5); border:1px solid rgba(255,255,255,.1); }
+
+    /* command blocks — same navy/pixel language as the shop's fake terminal, minus the JS */
+    .mk__cmd{ margin-top:14px; border-radius:12px; overflow:hidden; border:1px solid rgba(255,255,255,.12); background:#0e0b18; }
+    .mk__cmd code{ display:block; padding:12px 14px; background:none; border-radius:0; white-space:pre-wrap; word-break:break-all;
+      font-size:.68rem; line-height:1.6; color:var(--cyan); }
+    .mk__cmd code::before{ content:"$ "; color:rgba(255,255,255,.35); }
+
+    /* the konami row — same easter egg the shop ticker already teases, just spelled out here */
+    .mk__keys{ display:flex; gap:8px; margin-top:16px; flex-wrap:wrap; }
+    .mk__key{ display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:8px;
+      font-family:var(--font-pixel); font-size:1rem; color:#fff; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.06); }
+
+    .mk__outro{ margin-top:48px; color:rgba(255,255,255,.55); font-size:.95rem; }
+
+    @media(prefers-reduced-motion:reduce){ .mk h1{ animation:none; } }
+  </style>
+</head>
+<body>
+  <div class="glow glow-pink"></div>
+  <div class="glow glow-blue"></div>
+  <a class="mk__back" href="/">‹ poppyjam</a>
+
+  <main class="mk">
+    <span class="mk__badge">✦ you found it</span>
+    <h1>what's this?</h1>
+    <p class="mk__lede">so — you found the secret page. poppyjam agents come as <b>packs</b>: one zip
+      holding a character's whole self. a persona (a <code>CLAUDE.md</code>), the face art, its
+      animation clips, a manifest tying it together. the cast is headed to github for free,
+      so you'll be able to grab a pack and remix it. license is simple: <b>remix freely for
+      personal use, no resale.</b></p>
+
+    <h2><span class="mk__num">1.</span>make your own — free</h2>
+    <p>you don't need to buy anything to build a character from scratch. all it takes:</p>
+    <ol>
+      <li>you need <b>Node</b> and <b>Claude</b> — Claude Code or the desktop app, either works.</li>
+      <li>fetch the compiler. it's a single blank scaffold tool — it contains no characters, just the machinery.
+        <div class="mk__cmd"><code>curl -O https://poppyjam.com/compile.mjs</code></div>
+      </li>
+      <li>scaffold an empty character.
+        <div class="mk__cmd"><code>node compile.mjs new yourname</code></div>
+      </li>
+      <li>open the folder with your Claude and vibecode it. the persona lives at <code>mind/CLAUDE.md</code> —
+        the guide baked in there tells your Claude everything it needs to know.</li>
+      <li>drop looping clips into <code>face/clips/IDLE/</code> — 640px-wide, H.264 mp4s.
+        <code>IDLE</code> is the only state you have to fill; add more later if you want it to react more.</li>
+      <li>zip it up.
+        <div class="mk__cmd"><code>node compile.mjs yourname/</code></div>
+        that leaves you a <code>yourname-pack.zip</code>, ready to install.
+      </li>
+    </ol>
+    <div class="mk__card">already own one? she's already on your disk:
+      <code>~/Library/Application Support/Poppyjam/cast/&lt;slug&gt;/</code> is her whole pack —
+      persona, clips, manifest. copy that folder, name it <b>anything</b> — official names
+      included — match the slug in <code>character.json</code> and <code>face/manifest.json</code>,
+      then <code>node compile.mjs yourname/</code>. (if your name collides with the official cast,
+      the app just files yours under its own key — <code>powder-2</code> — so it can never fight
+      the real one. the display name stays whatever you wrote.)</div>
+
+    <h2><span class="mk__num">2.</span>install it</h2>
+    <p>in the Poppyjam desktop app, open the menu-bar panel and press the <b>install pack</b>
+      button at the bottom — or skip the panel and just drag your zip onto a pet. either way,
+      your character lands under <b>CUSTOM</b> in the roster.</p>
+    <div class="mk__keys" aria-label="up up down down left right left right">
+      <span class="mk__key">↑</span><span class="mk__key">↑</span><span class="mk__key">↓</span><span class="mk__key">↓</span>
+      <span class="mk__key">←</span><span class="mk__key">→</span><span class="mk__key">←</span><span class="mk__key">→</span>
+    </div>
+    <p>(the old secret way still works, by the way — the konami keys still do something in that
+      panel, for the ones who like pressing them.)</p>
+    <div class="mk__card">one honest line: packs never run code — the installer strips anything
+      executable. but a persona is still <em>instructions for your Claude</em>, so treat it like
+      any other instructions from a stranger. read the <code>CLAUDE.md</code> of any pack someone
+      else hands you before you install it.</div>
+
+    <p class="mk__outro">that's the whole trick. no accounts, no upload, no gatekeeping — go make a
+      weird little guy. ✦</p>
+  </main>
+</body>
+</html>

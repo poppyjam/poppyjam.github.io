@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STARDUST-16 ✦ poppyjam music</title>
+<link rel="icon" type="image/png" href="/assets/tiny-logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Space+Grotesk:wght@400;500;700&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-0:#0a0a24; --navy-1:#12123f; --navy-2:#1c1c5c;
+  --pink:#ff6ec7; --pink-soft:#ff8fd9; --blue:#5b8cff; --cyan:#7fe8e0;
+  --lilac:#b794f6; --green:#5bffa0; --coral:#ff7a8a; --ink:#0a0a24;
+  --holo:linear-gradient(100deg,#ff6ec7,#b794f6,#5b8cff,#7fe8e0,#ff6ec7);
+  --font-display:'Fredoka',system-ui,sans-serif;
+  --font-body:'Space Grotesk',system-ui,sans-serif;
+  --font-pixel:'Silkscreen',monospace;
+  --pad:44px; --gap:8px; --labelw:148px;
+  --beat:469; /* ms per beat, unitless — JS sets to 60000/bpm on every BPM change */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:var(--font-body);color:#fff;min-height:100vh;
+  background:radial-gradient(120% 120% at 50% -10%, #2a1f6b 0%, var(--navy-1) 40%, var(--navy-0) 100%);
+  display:flex;flex-direction:column; /* rig floats centered, footer pins to the bottom */
+}
+#stars{position:fixed;inset:0;z-index:-1;width:100%;height:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px;border-radius:4px}
+
+main{width:1060px;margin:auto;display:flex;flex-direction:column;gap:16px}
+
+/* ---------- header ---------- */
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:24px 0 4px}
+header h1{font-family:var(--font-display);font-size:1.5rem;letter-spacing:.5px}
+header h1 .spark{color:var(--pink)}
+header .sub{font-family:var(--font-pixel);font-size:.55rem;letter-spacing:2px;color:var(--cyan);text-transform:uppercase}
+.stat{font-family:var(--font-pixel);font-size:.55rem;letter-spacing:1px;padding:7px 11px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.14);background:rgba(20,20,60,.6);color:rgba(255,255,255,.75)}
+.stat b{color:#fff}
+
+/* ---------- glass cards (transport + deck) ---------- */
+/* NO backdrop-filter anywhere — it re-blurs the starfield every frame (family rule) */
+.transport,.deck{
+  border-radius:20px;background:rgba(18,18,63,.72);
+  border:2px solid rgba(255,255,255,.10);
+}
+.transport{display:flex;align-items:center;gap:16px;padding:12px 24px;height:80px}
+
+/* play button — one primary action, holo-filled */
+.play{
+  width:56px;height:56px;border-radius:50%;border:none;cursor:pointer;flex:none;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--holo);background-size:300% 300%;color:var(--ink);font-size:1.15rem;
+  box-shadow:0 6px 24px rgba(255,110,199,.35);
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.play:hover{transform:scale(1.06);box-shadow:0 8px 30px rgba(255,110,199,.5)}
+.play[aria-pressed="true"]{
+  animation:playpulse calc(var(--beat)*1ms) ease-in-out infinite,
+            huemove 6s linear infinite;
+}
+@keyframes playpulse{50%{box-shadow:0 6px 24px rgba(255,110,199,.35),0 0 36px rgba(255,110,199,.55)}}
+@keyframes huemove{to{background-position:300% 0}}
+
+/* transport labels + readouts */
+.tlabel{font-family:var(--font-pixel);font-size:.55rem;letter-spacing:1px;color:rgba(255,255,255,.62)}
+.tval{font-family:var(--font-pixel);font-size:.7rem;color:var(--pink-soft);min-width:44px}
+.savebadge{margin-left:auto;font-family:var(--font-pixel);font-size:.5rem;letter-spacing:1px;
+  color:rgba(255,255,255,.62);min-width:70px;text-align:right}
+
+/* ---------- sliders ---------- */
+input[type="range"]{-webkit-appearance:none;appearance:none;height:44px;background:transparent;cursor:pointer}
+#bpm{width:200px} #swing{width:140px}
+input[type="range"]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:rgba(255,255,255,.18)}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;
+  border-radius:50%;background:var(--cyan);border:2px solid var(--ink);
+  box-shadow:0 0 10px rgba(127,232,224,.6)}
+input[type="range"]::-moz-range-track{height:4px;border-radius:2px;background:rgba(255,255,255,.18)}
+input[type="range"]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--cyan);
+  border:2px solid var(--ink);box-shadow:0 0 10px rgba(127,232,224,.6)}
+input[type="range"]:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+
+/* ---------- deck ---------- */
+.deck{padding:24px}
+
+/* step LEDs — downbeat cells show 1/5/9/13, the rest show "·" */
+.leds{display:flex;gap:var(--gap);margin:0 0 8px calc(var(--labelw) + 16px)}
+.led{width:var(--pad);height:16px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-pixel);font-size:.5rem;color:rgba(255,255,255,.35);
+  transition:color .1s}
+.led.on{color:var(--cyan);text-shadow:0 0 8px var(--cyan)}
+
+/* beat grouping: +8px before steps 5/9/13 — MUST match on .leds and .track__pads */
+.leds > :nth-child(4n+1):not(:first-child),
+.track__pads > :nth-child(4n+1):not(:first-child){margin-left:var(--gap)}
+
+.tracks{position:relative;display:flex;flex-direction:column;gap:var(--gap)}
+.track{display:flex;align-items:center;gap:16px}
+.track__label{width:var(--labelw);flex:none;display:flex;align-items:center;gap:8px}
+.track__name{font-family:var(--font-pixel);font-size:.6rem;letter-spacing:1px;
+  text-transform:uppercase;color:var(--tc);transition:opacity .15s}
+.track__pads{display:flex;gap:var(--gap)}
+
+/* one neon per track */
+.track--kick {--tc:var(--pink);  --tglow:rgba(255,110,199,.5)}
+.track--snare{--tc:var(--coral); --tglow:rgba(255,122,138,.5)}
+.track--hat  {--tc:var(--cyan);  --tglow:rgba(127,232,224,.5)}
+.track--bass {--tc:var(--blue);  --tglow:rgba(91,140,255,.5)}
+.track--pluck{--tc:var(--lilac); --tglow:rgba(183,148,246,.5)}
+
+/* mute */
+.mute{width:44px;height:44px;margin-left:auto;flex:none;cursor:pointer;
+  border-radius:10px;border:1px solid rgba(255,255,255,.18);background:transparent;
+  font-family:var(--font-pixel);font-size:.6rem;color:rgba(255,255,255,.62);
+  transition:background .15s,color .15s,border-color .15s}
+.mute:hover{border-color:rgba(255,255,255,.4);color:#fff}
+.mute[aria-pressed="true"]{background:var(--coral);border-color:var(--coral);color:var(--ink)}
+.track.muted .pad{opacity:.35}
+.track.muted .track__name{opacity:.45}
+
+/* ---------- pads ---------- */
+.pad{
+  width:var(--pad);height:var(--pad);flex:none;cursor:pointer;padding:0;
+  border-radius:8px;border:1px solid rgba(255,255,255,.10);
+  background:rgba(255,255,255,.05);
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.35);
+  transition:background .12s,border-color .12s,box-shadow .12s,opacity .15s;
+}
+/* downbeat columns read slightly brighter even when everything's off */
+/* (selector kept low-specificity so armed/hover/now states override it) */
+.track__pads :nth-child(4n+1){background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}
+.pad:hover{border-color:rgba(255,255,255,.35)}
+.pad[aria-pressed="true"]{
+  background:var(--tc);border-color:var(--tc);
+  box-shadow:0 0 12px var(--tglow), inset 0 0 6px rgba(255,255,255,.4);
+}
+/* playhead is on this column */
+.pad.now{border-color:rgba(127,232,224,.45)}
+.pad.now[aria-pressed="true"]{animation:padhit .15s ease-out}
+.pad.pop{animation:padpop .18s cubic-bezier(.2,.8,.3,1.4)}
+@keyframes padhit{
+  0%{filter:brightness(1.7);transform:scale(1.12);box-shadow:0 0 22px var(--tc),0 0 44px var(--tglow)}
+  100%{filter:brightness(1);transform:scale(1)}
+}
+@keyframes padpop{0%{transform:scale(.85)}60%{transform:scale(1.14)}100%{transform:scale(1)}}
+
+/* ---------- playhead ---------- */
+.playhead{
+  position:absolute;top:0;bottom:0;left:calc(var(--labelw) + 16px);width:var(--pad);
+  border-radius:8px;pointer-events:none;opacity:0;
+  background:linear-gradient(180deg, rgba(127,232,224,.16), rgba(127,232,224,.04));
+  border:1px solid rgba(127,232,224,.35);
+  box-shadow:0 0 18px rgba(127,232,224,.3);
+  transition:transform 90ms linear, opacity .2s;
+  will-change:transform;
+}
+.deck.playing .playhead{opacity:1}
+
+/* ---------- databar (presets + data) ---------- */
+.databar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.databar .tlabel{margin-right:8px}
+.pill{font-family:var(--font-pixel);font-size:.58rem;letter-spacing:1px;color:var(--cyan);cursor:pointer;
+  padding:0 15px;height:40px;border-radius:999px;border:2px solid rgba(127,232,224,.35);
+  background:rgba(14,14,42,.8);transition:transform .15s,background .15s,color .15s}
+.pill:hover{transform:translateY(-2px);color:#fff;background:rgba(127,232,224,.14)}
+.pill.on{color:var(--ink);background:var(--cyan);border-color:var(--cyan)}
+.pill--data{margin-left:auto;color:var(--pink);border-color:rgba(255,110,199,.4)}
+.pill--data:hover{background:rgba(255,110,199,.14);color:#fff}
+.pill--data + .pill--data{margin-left:0}
+
+footer{text-align:center;padding:16px 20px 34px}
+footer span{font-family:var(--font-pixel);font-size:.5rem;letter-spacing:2px;
+  color:rgba(255,255,255,.25);text-transform:uppercase}
+
+/* ---------- site tab nav (matches poppyjam.com homepage) ----------
+   same pills as style.css .pj-tabs, but in normal flow: body is a flex
+   column with main{margin:auto}, so the nav sits first and the deck
+   centers in the space that remains. position:relative anchors ::before. */
+.pj-tabs{
+  position:relative; flex:none; align-self:center; margin-top:44px; z-index:80; /* clears the fixed ticker strip */
+  display:flex; gap:4px; padding:5px; border-radius:999px;
+  background:rgba(14,14,42,.9); border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 10px 34px rgba(0,0,0,.5);
+  user-select:none;
+}
+.pj-tab{
+  font-family:var(--font-display); font-weight:700; font-size:.82rem; letter-spacing:.6px; text-transform:uppercase;
+  color:rgba(255,255,255,.62); text-decoration:none; padding:8px 16px; border-radius:999px;
+  white-space:nowrap;
+  transition:color .15s ease, background .15s ease;
+}
+.pj-tab:hover{ color:#fff; }
+.pj-tab.is-active{ color:#1a1140; background:var(--holo); background-size:300% 300%; }
+/* holo rainbow ring — same mask trick as the homepage */
+.pj-tabs::before{
+  content:"";position:absolute;inset:0;border-radius:999px;padding:2px;
+  background:var(--holo);background-size:300% 300%;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  pointer-events:none;
+}
+.pj-tabs:hover::before{animation:huemove 6s linear infinite}
+.pj-tab__ext{margin-left:6px;font-family:var(--font-pixel);font-size:.7rem;opacity:.7}
+.pj-tab--out:hover .pj-tab__ext{opacity:1}
+
+/* ---------- site ticker (poppyjam.com chrome) — fixed strip over the very top;
+   hints for THIS app ride in it. 60%-speed scroll (47s ≈ homepage's 28s ÷ .6). ---------- */
+.pj-ticker{position:fixed;top:0;left:0;right:0;z-index:81;pointer-events:none;
+  background:rgba(10,10,36,.9);border-bottom:2px solid rgba(255,255,255,.12);
+  overflow:hidden;white-space:nowrap;
+  font-family:var(--font-pixel);font-size:.72rem;letter-spacing:1px}
+.pj-ticker__track{display:inline-block;padding:9px 0;animation:pj-ticker-scroll 47s linear infinite;color:#7fe8e0}
+.pj-ticker__track b{color:#ff8fd9;font-weight:400}
+@keyframes pj-ticker-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+@media (max-width:600px){
+  .pj-tabs{gap:2px;padding:4px;flex-wrap:wrap;justify-content:center;
+    border-radius:22px;width:252px}
+  .pj-tabs::before{border-radius:22px}
+  .pj-tab{padding:7px 9px;font-size:.68rem;letter-spacing:.4px}
+  .pj-tab__ext{margin-left:4px;font-size:.6rem}
+}
+
+/* ---------- responsive-ish (window narrower than ~1140) ---------- */
+@media (max-width:1140px){
+  :root{--pad:40px;--labelw:132px}
+  main{width:auto;max-width:calc(100vw - 32px)}
+  .deck{overflow-x:auto}
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  .play[aria-pressed="true"]{animation:huemove 6s linear infinite} /* keep hue, drop pulse */
+  .playhead{transition:opacity .2s}          /* position snaps, no glide */
+  .pad.pop,.pad.now[aria-pressed="true"]{animation:none}
+  .play:hover,.pill:hover{transform:none}
+}
+
+/* one K&P label at a time */
+.pj-tab__short{display:none}
+@media(max-width:640px){.pj-tab__full{display:none}.pj-tab__short{display:inline}}
+</style>
+</head>
+<body>
+<div class="pj-ticker" role="presentation"><div class="pj-ticker__track">✦ <b>STARDUST-16</b> ✦ &nbsp; <b>space</b> plays — space again stops &nbsp;✦&nbsp; paint the grid, every square is a sound &nbsp;✦&nbsp; <b>swing</b> makes it strut &nbsp;✦&nbsp; try a preset — moon boots · comet tail · supernova &nbsp;✦&nbsp; <b>⇩ export</b> saves your jam as a little file &nbsp;✦&nbsp; crank the bpm… or don't &nbsp;✦&nbsp; ✦ <b>STARDUST-16</b> ✦ &nbsp; <b>space</b> plays — space again stops &nbsp;✦&nbsp; paint the grid, every square is a sound &nbsp;✦&nbsp; <b>swing</b> makes it strut &nbsp;✦&nbsp; try a preset — moon boots · comet tail · supernova &nbsp;✦&nbsp; <b>⇩ export</b> saves your jam as a little file &nbsp;✦&nbsp; crank the bpm… or don't &nbsp;✦&nbsp; </div></div>
+<nav class="pj-tabs" aria-label="sections">
+  <a class="pj-tab" href="/">HOME</a>
+  <a class="pj-tab" href="/agent.html">AGENTS</a>
+  <a class="pj-tab is-active" href="/music/">MUSIC</a>
+  <a class="pj-tab" href="/knight-and-princess/" aria-label="Knight &amp; Princess"><span class="pj-tab__full" aria-hidden="true">KNIGHT &amp; PRINCESS</span><span class="pj-tab__short" aria-hidden="true">K&amp;P</span></a>
+  <a class="pj-tab pj-tab--out" href="https://abunchof.tools" target="_blank" rel="noopener"
+     aria-label="abunchof.tools (opens in a new tab)">ABUNCHOF.TOOLS<span class="pj-tab__ext" aria-hidden="true">↗</span></a>
+</nav>
+<canvas id="stars" aria-hidden="true"></canvas>
+<main>
+  <header>
+    <div>
+      <h1>STARDUST-16 <span class="spark">✦</span></h1>
+      <div class="sub">POPPYJAM MUSIC · 16-STEP JAM MACHINE</div>
+    </div>
+    <span class="stat"><b id="litCount">0</b> steps lit</span>
+  </header>
+
+  <section class="transport" aria-label="transport">
+    <button class="play" id="playBtn" aria-pressed="false" aria-label="play">▶</button>
+    <label class="tlabel" for="bpm">BPM</label>
+    <input type="range" id="bpm" min="60" max="180" value="120" step="1">
+    <output class="tval" id="bpmVal" for="bpm">120</output>
+    <label class="tlabel" for="swing">SWING</label>
+    <input type="range" id="swing" min="0" max="60" value="0" step="1">
+    <output class="tval" id="swingVal" for="swing">0%</output>
+    <span class="savebadge" id="saveBadge" aria-live="polite"></span>
+  </section>
+
+  <section class="deck" id="deck" aria-label="step sequencer">
+    <div class="leds" id="leds" aria-hidden="true"></div>
+    <div class="tracks" id="tracks">
+      <div class="playhead" id="playhead" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="databar" aria-label="patterns and data">
+    <span class="tlabel">PRESETS</span>
+    <button class="pill" data-preset="0">moon boots</button>
+    <button class="pill" data-preset="1">comet tail</button>
+    <button class="pill" data-preset="2">supernova</button>
+    <button class="pill pill--data" id="exportBtn">⇩ export</button>
+    <button class="pill pill--data" id="importBtn">⇧ import</button>
+    <input type="file" id="importFile" accept="application/json" hidden>
+  </section>
+</main>
+<footer><span>POPPYJAM ✦ SIXTEEN STEPS TO THE MOON</span></footer>
+
+<script src="/music/app.js"></script>
+</body>
+</html>

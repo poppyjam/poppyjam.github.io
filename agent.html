@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>POPPYJAM ✦ the agents</title>
+<meta name="description" content="The PoppyJam agents — little hands that run on your machine." />
+
+<!-- open graph -->
+<meta property="og:title" content="POPPYJAM ✦ the agents" />
+<meta property="og:description" content="Little hands that run on your machine." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="/assets/poppyjam-white.png" />
+
+<link rel="icon" type="image/png" href="/assets/tiny-logo.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Space+Grotesk:wght@400;500;700&family=Silkscreen&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="/style.css" />
+
+<style>
+  /* open-testing beta banner + launch-notify capture (agents page only) */
+  .beta-banner{position:relative;z-index:30;border-bottom:1px solid color-mix(in srgb,var(--pink) 32%,transparent);
+    background:linear-gradient(180deg,rgba(255,110,199,.12),rgba(10,10,36,.5));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .beta-banner__inner{max-width:1080px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+  .beta-banner__tag{font-family:var(--font-pixel);font-size:.58rem;letter-spacing:1px;color:#0a0a24;background:var(--pink);
+    padding:3px 7px;border-radius:5px;white-space:nowrap}
+  .beta-banner__msg{font-size:.85rem;color:#eae8ff;opacity:.92}
+  .beta-banner__form{display:flex;gap:6px;align-items:center}
+  .beta-banner__field{font-family:inherit;font-size:.82rem;color:#fff;background:rgba(255,255,255,.08);
+    border:1px solid color-mix(in srgb,var(--cyan) 42%,rgba(255,255,255,.2));border-radius:7px;padding:6px 10px;outline:none;width:172px}
+  .beta-banner__field::placeholder{color:rgba(255,255,255,.5)}
+  .beta-banner__field:focus{border-color:var(--pink);box-shadow:0 0 0 2px rgba(255,110,199,.22)}
+  .beta-banner__btn{font-family:var(--font-pixel);font-size:.58rem;letter-spacing:.5px;color:#0a0a24;cursor:pointer;
+    background:var(--holo);background-size:200% 200%;animation:huemove 5s linear infinite;border:none;border-radius:7px;padding:7px 11px;white-space:nowrap}
+  .beta-banner__btn:disabled{opacity:.6;cursor:default;animation:none}
+  .beta-banner__done{font-size:.85rem;color:var(--cyan)}
+  @media(max-width:560px){.beta-banner__msg{width:100%;text-align:center;font-size:.8rem}.beta-banner__field{width:150px}}
+  @media(prefers-reduced-motion:reduce){.beta-banner__btn{animation:none}}
+</style>
+</head>
+<body class="agents-page">
+
+<!-- animated cosmos -->
+<canvas id="stars"></canvas>
+<div class="glow glow-pink"></div>
+<div class="glow glow-blue"></div>
+
+<!-- top tab nav -->
+<nav class="pj-tabs" aria-label="sections">
+  <a class="pj-tab" href="/">HOME</a>
+  <a class="pj-tab is-active" href="/agent.html">AGENTS</a>
+  <a class="pj-tab" href="/music/">MUSIC</a>
+  <a class="pj-tab" href="/knight-and-princess/" aria-label="Knight &amp; Princess"><span class="pj-tab__full" aria-hidden="true">KNIGHT &amp; PRINCESS</span><span class="pj-tab__short" aria-hidden="true">K&amp;P</span></a>
+  <a class="pj-tab pj-tab--out" href="https://abunchof.tools" target="_blank" rel="noopener"
+     aria-label="abunchof.tools (opens in a new tab)">ABUNCHOF.TOOLS<span class="pj-tab__ext" aria-hidden="true">↗</span></a>
+</nav>
+
+<!-- top ticker -->
+<div class="ticker" role="presentation">
+  <div class="ticker__track" id="ticker"></div>
+</div>
+
+<main>
+  <header class="intro" style="padding-top:104px">
+    <div class="intro__head">
+      <div class="hero__badge"><span class="blink">●</span> FREE ON GITHUB · COMING SOON</div>
+      <h1 class="intro__title">your Claude agents, <span class="rainbow">with faces</span></h1>
+      <p class="intro__lead">an <b>agent</b> is an AI coworker — Claude, running jobs in a
+        terminal on your machine. poppyjam gives each one a little animated face:
+        <b>idle · working · done</b>, readable from across the room. run a whole crew
+        and always know who's doing what.</p>
+    </div>
+
+    <ul class="intro__points">
+      <li>each face is its own little window — park it in a corner, stack the crew</li>
+      <li>Chrome extension or Mac desktop pet — same agents, both places</li>
+      <li>no Claude hookup yet? fine — they're perfectly good pets while you decide</li>
+    </ul>
+  </header>
+
+  <!-- ===== HOW IT WORKS — the "what's an agent" strip ===== -->
+  <section class="how">
+    <h2 class="how__title">how it works</h2>
+    <div class="how__grid">
+      <div class="how__step">
+        <div class="how__num">01 ✦ pick your crew</div>
+        <p class="how__desc">every face below is a real <b>Claude agent</b> — its own
+          persona, default skills, terminal theme, and a tiny animated window.</p>
+      </div>
+      <div class="how__step">
+        <div class="how__num">02 ✦ hand out jobs</div>
+        <p class="how__desc">hook each one into Claude and set it running. they work
+          in parallel while you do <b>literally anything else</b>.</p>
+      </div>
+      <div class="how__step">
+        <div class="how__num">03 ✦ glance, don't dig</div>
+        <p class="how__desc"><b>idle · working · done</b> — the face flips as the job
+          runs. three agents, one look, zero mixups.</p>
+      </div>
+    </div>
+    <div class="how__cta"><span class="cta" style="cursor:default">free on github, soon ✦</span></div>
+  </section>
+
+  <!-- ===== FEATURED ===== -->
+  <section class="section">
+    <h2 class="cat__title">featured</h2>
+    <div class="agents-grid agents-grid--big" id="featured-grid"><!-- injected by agents.js --></div>
+  </section>
+
+  <!-- ===== CATEGORIZED ===== -->
+  <section class="section">
+    <div id="categories"><!-- injected by agents.js --></div>
+  </section>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer__copy">questions? <a class="about__mail" href="mailto:hello@poppyjam.com">hello@poppyjam.com</a></div>
+  <div class="footer__copy">© <span id="year"></span> POPPYJAM ✦ poppyjam.com</div>
+</footer>
+
+<script src="/cast.js"></script>
+<script src="/agents-data.js"></script>
+<script src="/starfield.js"></script>
+<script src="/app.js"></script>
+<script src="/agents.js"></script>
+<script src="/agent-drawer.js"></script>
+<script src="/spark-fx.js"></script>
+</body>
+</html>

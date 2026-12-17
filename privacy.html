@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POPPYJAM ✦ privacy</title>
+  <meta name="description" content="What PoppyJam collects (very little), where it lives, and how to delete it — covering poppyjam.com, the desktop app, and the PoppyJam Buddy extension." />
+  <link rel="icon" type="image/png" href="/assets/tiny-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Space+Grotesk:wght@400;500;700&family=Silkscreen&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    /* ===== privacy — one quiet readable column ===== */
+    .pv{ max-width:720px; margin:0 auto; padding:90px 24px 80px; }
+    .pv__back{ position:fixed; top:18px; left:20px; z-index:6; font-family:var(--font-pixel); font-size:.62rem; letter-spacing:1px; color:var(--cyan); text-decoration:none; }
+    .pv__back:hover{ color:var(--pink-soft); }
+    .pv h1{ font-family:var(--font-display); font-weight:700; font-size:clamp(1.9rem,4.5vw,2.8rem); line-height:1.1;
+      background:var(--holo); background-size:300% 300%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:huemove 8s linear infinite; }
+    .pv__date{ margin-top:8px; font-family:var(--font-pixel); font-size:.58rem; letter-spacing:1px; color:rgba(255,255,255,.5); }
+    .pv__lede{ margin-top:18px; color:rgba(255,255,255,.82); font-size:1.06rem; line-height:1.7; }
+    .pv h2{ margin-top:44px; font-family:var(--font-display); font-weight:700; font-size:1.25rem; color:var(--pink-soft); }
+    .pv p, .pv li{ margin-top:12px; color:rgba(255,255,255,.78); line-height:1.7; }
+    .pv ul{ padding-left:22px; margin-top:4px; }
+    .pv li{ margin-top:8px; }
+    .pv b{ color:#fff; }
+    .pv a{ color:var(--cyan); }
+    .pv a:hover{ color:var(--pink-soft); }
+    .pv code{ font-family:var(--font-pixel); font-size:.62rem; background:rgba(255,255,255,.08); border-radius:6px; padding:2px 6px; }
+    .pv__card{ margin-top:14px; padding:16px 18px; border-radius:14px; background:rgba(20,20,60,.5); border:1px solid rgba(255,255,255,.1); }
+    @media(prefers-reduced-motion:reduce){ .pv h1{ animation:none; } }
+  </style>
+</head>
+<body>
+  <div class="glow glow-pink"></div>
+  <div class="glow glow-blue"></div>
+  <a class="pv__back" href="/">‹ poppyjam</a>
+
+  <main class="pv">
+    <h1>privacy, plainly</h1>
+    <p class="pv__date">EFFECTIVE 2026-12-17 · COVERS POPPYJAM.COM, THE DESKTOP APP + THE POPPYJAM BUDDY EXTENSION</p>
+
+    <p class="pv__lede">this site has no accounts, no shop and no tracking. look around, drag stuff, leave.</p>
+
+    <h2>this site</h2>
+    <ul>
+      <li><b>your board</b>: whatever you put on the home page is saved in your own browser. we never see it. clear it and it's gone.</li>
+      <li><b>no analytics, no tracking pixels, no ads</b> on this site.</li>
+      <li><b>hosting</b>: GitHub hosts these pages, Cloudflare handles the domain, and fonts come from Google. like any web server, they can see the IP address asking for a page.</li>
+      <li><b>links and searches you add</b>: adding a link to your board asks Google for that site's little icon, so Google sees the site name. the search pills send you to whichever search engine you picked.</li>
+    </ul>
+
+    <h2>Knight &amp; Princess</h2>
+    <p>the game, its beta list and its ads have <a href="/knight-and-princess/privacy.html">their own privacy page</a>.</p>
+
+    <h2>old accounts</h2>
+    <p>this site used to have logins, and the desktop app and Buddy extension could use them too. if you made an account, your email
+      and the list of agents you added are still stored with Supabase, our old sign-in provider. nothing is sold or shared for ads.
+      email <a href="mailto:hello@poppyjam.com">hello@poppyjam.com</a> and we'll delete it.</p>
+
+    <h2>the Buddy extension</h2>
+    <p>anything you drag onto a pet (links, images, text, file names) stays in your browser. it doesn't read the pages you visit.
+      it gets link icons from Google the same way the board does.</p>
+
+    <h2>changes + questions</h2>
+    <p>if this changes in a way that matters, the date up top changes with it. say hi: <a href="mailto:hello@poppyjam.com">hello@poppyjam.com</a> ✦</p>
+  </main>
+</body>
+</html>

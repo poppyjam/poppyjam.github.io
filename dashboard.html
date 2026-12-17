@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+<title>POPPYJAM ✦ dashboard</title>
+<meta name="description" content="A modular vaporwave dashboard — draw panels, each one a window into the cosmos." />
+<link rel="icon" type="image/png" href="/assets/tiny-logo.png" />
+
+<!-- same fonts as the home page -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Space+Grotesk:wght@400;500;700&family=Silkscreen&display=swap" rel="stylesheet" />
+
+<!-- style.css = theme tokens + glows; dashboard.css = this page -->
+<link rel="stylesheet" href="/style.css" />
+<link rel="stylesheet" href="/dashboard.css" />
+</head>
+<body class="dash">
+
+<!-- soft cosmic glows behind the stage -->
+<div class="glow glow-pink"></div>
+<div class="glow glow-blue"></div>
+
+<!-- ===== TOP TOOLBAR ===== -->
+<header class="dash-toolbar">
+  <span class="dash-brand"><img src="/assets/poppyjam-white.png" alt="PoppyJam" /> DASHBOARD</span>
+  <span class="dash-sep"></span>
+
+  <!-- tools -->
+  <button class="tbtn" data-tool="select" type="button" title="Select / move (V)" aria-label="select tool">
+    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 3.2 19.3 9.9c.8.4.7 1.6-.2 1.8l-5.4 1.3-2 5.3c-.3.9-1.6.8-1.8-.1L4.2 4.6c-.2-.9.7-1.7 1.5-1.4Z"/></svg>
+  </button>
+  <button class="tbtn" data-tool="rect" type="button" title="Rectangle — draw a panel (R)" aria-label="rectangle tool">
+    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="currentColor"/></svg>
+  </button>
+
+  <span class="dash-sep"></span>
+
+  <!-- options -->
+  <button class="tbtn is-on" id="tool-snap" type="button" title="Snap to grid" aria-label="snap to grid" aria-pressed="true">
+    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>
+  </button>
+  <button class="tbtn" id="tool-clear" type="button" title="Clear all panels" aria-label="clear all">
+    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4l1-2Zm-3 6h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L6 9Z"/></svg>
+  </button>
+
+  <span class="dash-spacer"></span>
+  <span class="dash-count" id="dash-count">0 panels</span>
+</header>
+
+<!-- ===== THE STAGE ===== -->
+<div class="dash-stage" id="dash-stage" aria-label="dashboard canvas">
+  <!-- single reused rubber-band preview -->
+  <div class="draw-preview" id="draw-preview" aria-hidden="true"></div>
+  <!-- modules injected by dashboard.js -->
+</div>
+
+<!-- empty-state hint (hidden once a panel exists) -->
+<div class="dash-hint" id="dash-hint">
+  <h2>build your dashboard ✦</h2>
+  <p>pick the <b>▭ rectangle</b> tool, then <b>drag</b> to draw a panel.</p>
+  <p style="margin-top:6px"><span class="key">R</span> rectangle · <span class="key">V</span> move · <span class="key">Del</span> remove</p>
+</div>
+
+<script src="/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>POPPYJAM ✦ a little corner of the internet</title>
+<meta name="description" content="PoppyJam — where Ben dumps all the apps, tools, and weird little things he makes. Loud, cosmic, handmade (with AI)." />
+
+<!-- open graph -->
+<meta property="og:title" content="POPPYJAM ✦ stuff i make" />
+<meta property="og:description" content="Apps, tools, and weird little things from a corner of the internet." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://poppyjam.com/" />
+<!-- transparent logo PNG — fine as a small card; needs a baked-bg social image before going summary_large_image -->
+<meta property="og:image" content="/assets/poppyjam-white.png" />
+<meta property="og:image:width" content="1000" />
+<meta property="og:image:height" content="1000" />
+<meta property="og:image:alt" content="PoppyJam bubble-letter logo" />
+
+<link rel="icon" type="image/png" href="/assets/tiny-logo.png" />
+
+<!-- fonts: bubbly display + clean body + pixel mono -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Space+Grotesk:wght@400;500;700&family=Silkscreen&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="/style.css" />
+<link rel="stylesheet" href="/colorpicker.css" />
+</head>
+<body class="home-board">
+
+<!-- animated cosmos -->
+<canvas id="stars"></canvas>
+<div class="glow glow-pink"></div>
+<div class="glow glow-blue"></div>
+
+<!-- top tab nav -->
+<nav class="pj-tabs" aria-label="sections">
+  <a class="pj-tab is-active" href="/">HOME</a>
+  <a class="pj-tab" href="/agent.html">AGENTS</a>
+  <a class="pj-tab" href="/music/">MUSIC</a>
+  <a class="pj-tab" href="/knight-and-princess/" aria-label="Knight &amp; Princess"><span class="pj-tab__full" aria-hidden="true">KNIGHT &amp; PRINCESS</span><span class="pj-tab__short" aria-hidden="true">K&amp;P</span></a>
+  <a class="pj-tab pj-tab--out" href="https://abunchof.tools" target="_blank" rel="noopener"
+     aria-label="abunchof.tools (opens in a new tab)">ABUNCHOF.TOOLS<span class="pj-tab__ext" aria-hidden="true">↗</span></a>
+</nav>
+
+<!-- glass search pills — slim inputs so the board works as a browser homepage.
+     the dock search tool (S) adds one (up to 5), each locked to its own engine:
+     the pixel glyph switches it, "/" focuses the last one you used, Enter
+     searches (same tab), drag anywhere (sticks), ✕ removes just that pill.
+     searchbar.js clones them from this template. -->
+<template id="searchbar-template">
+  <form class="searchbar" role="search" aria-label="web search" autocomplete="off">
+    <button class="searchbar__engine" type="button"
+            aria-haspopup="menu" aria-expanded="false" title="engine: Google — click to switch">G</button>
+    <input class="searchbar__input" type="search" name="q"
+           placeholder="search google" aria-label="search the web"
+           autocomplete="off" autocapitalize="off" spellcheck="false" />
+    <kbd class="searchbar__hint" aria-hidden="true">/</kbd>
+    <button class="board-item__del" type="button" aria-label="remove this search pill">✕</button>
+    <div class="searchbar__menu" role="menu" aria-label="search engines" hidden>
+      <!-- engine options injected by searchbar.js -->
+    </div>
+    <p class="searchbar__note" hidden>as an amazon associate, ben earns from qualifying purchases</p>
+  </form>
+</template>
+
+<!-- ===== DRAGGABLE BOARD (the new full-screen hero) ===== -->
+<div id="board" class="board" aria-label="draggable vaporwave board">
+  <div class="board__logo" id="board-logo" title="drag me">
+    <img src="/assets/poppyjam-white.png" alt="PoppyJam" draggable="false" />
+  </div>
+  <!-- video tiles injected by board.js -->
+</div>
+
+<!-- board controls (corner pills) -->
+<div class="board-toolbar">
+  <button id="board-share" class="board-pill" type="button" title="save your board as a picture">✦ share</button>
+  <button id="board-reset" class="board-pill" type="button">✕ clear</button>
+  <button id="board-toggle" class="board-pill" type="button">see the stuff ↓</button>
+</div>
+
+<!-- bottom dock: cursor / rectangle / agent tools -->
+<div id="dock" class="dock">
+  <button id="tool-cursor" class="dock__tool" type="button" aria-pressed="true" title="cursor — move things (V)">
+    <svg viewBox="0 0 22 22" width="18" height="18" aria-hidden="true">
+      <path d="M3 2 L3 17 L7 13 L9.5 18.5 L12 17.5 L9.5 12 L15 12 Z" fill="#fff" stroke="#0a0a24" stroke-width="1.2" stroke-linejoin="round"/>
+    </svg>
+  </button>
+  <button id="tool-rect" class="dock__tool" type="button" aria-pressed="false" title="rectangle — stamp a vaporwave effect (R)">
+    <span class="dock__vapor"></span>
+  </button>
+  <button id="tool-agent" class="dock__tool" type="button" aria-pressed="false" title="agent — pick one &amp; draw it in (A)">
+    <img class="dock__cat" src="/assets/agents/kitty.jpg" alt="" />
+  </button>
+  <button id="tool-link" class="dock__tool" type="button" aria-pressed="false" title="link — add a hyperlink (L)">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+      <path d="M9.5 14.5 14.5 9.5M8.5 11 6.7 12.8a3 3 0 0 0 4.2 4.2l1.8-1.8M15.5 13l1.8-1.8a3 3 0 0 0-4.2-4.2L11.3 8.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+  <button id="tool-note" class="dock__tool" type="button" aria-pressed="false" title="note — add a note (N)">
+    <span class="dock__glyph">N</span>
+  </button>
+  <button id="tool-todo" class="dock__tool" type="button" aria-pressed="false" title="to-do — add a checklist (D)">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Zm3.2 12.8-3-3 1.4-1.4 1.6 1.6 4.6-4.6 1.4 1.4-6 6Z" fill="#fff"/>
+    </svg>
+  </button>
+  <button id="tool-text" class="dock__tool" type="button" aria-pressed="false" title="text — type straight on the board (T)">
+    <svg viewBox="0 -960 960 960" width="18" height="18" aria-hidden="true">
+      <path d="M297.5-177.5Q280-195 280-220v-460H140q-25 0-42.5-17.5T80-740q0-25 17.5-42.5T140-800h400q25 0 42.5 17.5T600-740q0 25-17.5 42.5T540-680H400v460q0 25-17.5 42.5T340-160q-25 0-42.5-17.5Zm360 0Q640-195 640-220v-260h-60q-25 0-42.5-17.5T520-540q0-25 17.5-42.5T580-600h240q25 0 42.5 17.5T880-540q0 25-17.5 42.5T820-480h-60v260q0 25-17.5 42.5T700-160q-25 0-42.5-17.5Z" fill="#fff"/>
+    </svg>
+  </button>
+  <button id="tool-pen" class="dock__tool" type="button" aria-pressed="false" title="pen — draw in holo ink (P)">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+      <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" fill="#fff"/>
+    </svg>
+  </button>
+  <button id="tool-search" class="dock__tool" type="button" title="search — add a search pill, up to 5 (S)">
+    <svg viewBox="0 0 22 22" width="18" height="18" aria-hidden="true">
+      <path d="M9.6 2.6a6.6 6.6 0 1 0 0 13.2 6.6 6.6 0 0 0 0-13.2Zm0 3.1a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7Z" fill="#fff" fill-rule="evenodd"/>
+      <path d="M14.4 13.2l4.9 4.9a1.6 1.6 0 0 1-2.26 2.26l-4.9-4.9a6.7 6.7 0 0 0 2.26-2.26Z" fill="#fff"/>
+    </svg>
+  </button>
+</div>
+
+<!-- top ticker -->
+<div class="ticker" role="presentation">
+  <div class="ticker__track" id="ticker"></div>
+</div>
+
+<main>
+  <!-- ===== HERO ===== -->
+  <header class="hero">
+    <div class="hero__badge"><span class="blink">●</span> ONLINE &amp; VIBING</div>
+    <img class="hero__logo" src="/assets/poppyjam-white.png" alt="PoppyJam" />
+    <p class="hero__tag">a little corner of the internet where i dump
+      <span class="rainbow">the stuff i make</span></p>
+    <div class="hero__sub">apps · tools · weird little experiments · whatever i'm into</div>
+    <a href="#projects" class="cta">see the stuff ↓</a>
+  </header>
+
+  <!-- ===== PROJECTS ===== -->
+  <section id="projects" class="section">
+    <h2 class="section__title"><span class="star">✦</span> the stuff <span class="star">✦</span></h2>
+    <p class="section__note">things i made and actually shipped. click in.</p>
+    <div class="grid" id="grid"><!-- cards injected by app.js --></div>
+  </section>
+
+  <!-- ===== AGENTS ===== -->
+  <section id="agents" class="section">
+    <h2 class="section__title"><span class="star">✦</span> the agents <span class="star">✦</span></h2>
+    <p class="section__note">little hands that run on my machine. caught here mid-idle.</p>
+    <div class="agents-grid" id="agents-grid"><!-- faces injected by app.js --></div>
+    <div class="agents-more"><a class="agents-btn" href="/agent.html">see them all →</a></div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about">
+    <div class="about__card">
+      <h2 class="about__title">who's jamming?</h2>
+      <p>hi — i'm <b>Ben</b>. i make apps, tools, art, and a lot of half-finished
+        weird little things. <b>PoppyJam</b> is where it all lands so it's not
+        rotting on my hard drive. it's cosmic, it's loud, it's mine.</p>
+      <p class="about__sig">more stuff lands here whenever i make it. ☄<br>
+        say hi — <a class="about__mail" href="mailto:hello@poppyjam.com">hello@poppyjam.com</a></p>
+    </div>
+  </section>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer__badges">
+    <span class="webbadge">★ best viewed with curiosity</span>
+    <span class="webbadge">made by hand (with AI), on a couch</span>
+    <span class="webbadge">no cookies, just jam</span>
+    <a class="webbadge" href="mailto:hello@poppyjam.com">✉ hello@poppyjam.com</a>
+    <a class="webbadge" href="https://getsuperclippy.com" target="_blank" rel="noopener">📎 super clippy</a>
+    <a class="webbadge" href="/privacy.html">🔒 privacy, plainly</a>
+  </div>
+  <div class="counter">you are visitor #<span id="count">000001</span></div>
+  <div class="footer__copy">© <span id="year"></span> POPPYJAM ✦ poppyjam.com</div>
+</footer>
+
+<script src="/cast.js"></script>
+<script src="/agents-data.js"></script>
+<script src="/starfield.js"></script>
+<script src="/app.js"></script>
+<script src="/board-kit.js"></script>
+<script src="/board.js"></script>
+<script src="/spark-fx.js"></script>
+<script src="/colorpicker.js"></script>
+<script defer src="/boardtext.js"></script>
+<script src="/agent-drawer.js"></script>
+<script src="/drag.js"></script>
+<script src="/searchbar.js"></script>
+<script src="/share.js"></script>
+</body>
+</html>

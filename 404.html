@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POPPYJAM ✦ page not found</title>
+  <meta name="description" content="This page wandered off. Here's the way back to poppyjam.com." />
+  <meta name="robots" content="noindex" />
+
+  <!-- open graph -->
+  <meta property="og:title" content="POPPYJAM ✦ page not found" />
+  <meta property="og:description" content="This page wandered off. Here's the way back." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/assets/poppyjam-white.png" />
+
+  <link rel="icon" type="image/png" href="/assets/tiny-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Space+Grotesk:wght@400;500;700&family=Silkscreen&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    /* ===== 404 — one centered screen, no scroll needed ===== */
+    .nf{ min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+      text-align:center; padding:90px 24px; gap:14px; }
+    .nf__code{ font-family:var(--font-display); font-weight:700; font-size:clamp(4rem,16vw,7.5rem); line-height:1;
+      background:var(--holo); background-size:300% 300%; -webkit-background-clip:text; background-clip:text; color:transparent;
+      animation:huemove 8s linear infinite; }
+    .nf__title{ font-family:var(--font-display); font-weight:700; font-size:clamp(1.3rem,3.4vw,1.8rem); }
+    .nf__lede{ margin-top:2px; max-width:46ch; color:rgba(255,255,255,.7); font-size:1.02rem; line-height:1.6; }
+    .nf__actions{ display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:18px; }
+    @media(prefers-reduced-motion:reduce){ .nf__code{ animation:none; } }
+  </style>
+</head>
+<body>
+  <div class="glow glow-pink"></div>
+  <div class="glow glow-blue"></div>
+
+  <main class="nf">
+    <div class="nf__code">404</div>
+    <h1 class="nf__title">this page wandered off</h1>
+    <p class="nf__lede">drifted out past the orbit somewhere — the link's stale or it never existed. everything else is right where you left it.</p>
+    <div class="nf__actions">
+      <a class="cta" href="/" style="margin-top:0">‹ back home</a>
+      <a class="agents-btn" href="/agent.html">see the agents ✦</a>
+    </div>
+  </main>
+</body>
+</html>
