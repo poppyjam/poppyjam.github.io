@@ -1,0 +1,121 @@
+{
+  "//": "GENERATED from cast.js by tools/sync-cast.mjs — edit cast.js, not this file",
+  "schema": 1,
+  "generatedAt": "2026-08-28T18:04:29.065Z",
+  "defaultAgent": "kitty",
+  "agents": [
+    {
+      "id": "kitty",
+      "name": "Kitty",
+      "role": "moral support · naps",
+      "accent": "#f3b6c9",
+      "rarity": "common",
+      "clip": "assets/agents/kitty.mp4",
+      "idles": [
+        "assets/agents/kitty.mp4",
+        "assets/agents/kitty-idle-2.mp4",
+        "assets/agents/kitty-idle-3.mp4",
+        "assets/agents/kitty-idle-4.mp4"
+      ],
+      "poster": "assets/agents/kitty.jpg",
+      "eat": "assets/agents/kitty-eat.mp4",
+      "free": true,
+      "freeUntil": null,
+      "price": null
+    },
+    {
+      "id": "cloudy",
+      "name": "Cloudy",
+      "role": "head in the clouds · ideas",
+      "accent": "#88b8e6",
+      "rarity": "rare",
+      "clip": "assets/agents/cloudy.mp4",
+      "idles": [
+        "assets/agents/cloudy.mp4",
+        "assets/agents/cloudy-idle-2.mp4",
+        "assets/agents/cloudy-idle-3.mp4",
+        "assets/agents/cloudy-idle-4.mp4"
+      ],
+      "poster": "assets/agents/cloudy.jpg",
+      "eat": "assets/agents/cloudy-eat.mp4",
+      "free": false,
+      "freeUntil": null,
+      "price": "$2.99"
+    },
+    {
+      "id": "nova",
+      "name": "Nova",
+      "role": "online · the web",
+      "accent": "#ff5fd0",
+      "rarity": "rare",
+      "clip": "assets/agents/nova.mp4",
+      "idles": [
+        "assets/agents/nova.mp4",
+        "assets/agents/nova-idle-2.mp4",
+        "assets/agents/nova-idle-3.mp4",
+        "assets/agents/nova-idle-4.mp4"
+      ],
+      "poster": "assets/agents/nova.jpg",
+      "eat": "assets/agents/nova-eat.mp4",
+      "free": false,
+      "freeUntil": null,
+      "price": "$2.99"
+    },
+    {
+      "id": "powder",
+      "name": "Powder",
+      "role": "terminal · holo-ops",
+      "accent": "#ff9fd6",
+      "rarity": "rare",
+      "clip": "assets/agents/powder.mp4",
+      "idles": [
+        "assets/agents/powder.mp4",
+        "assets/agents/powder-idle-2.mp4",
+        "assets/agents/powder-idle-3.mp4",
+        "assets/agents/powder-idle-4.mp4"
+      ],
+      "poster": "assets/agents/powder.jpg",
+      "eat": "assets/agents/powder-eat.mp4",
+      "free": false,
+      "freeUntil": null,
+      "price": "$2.99"
+    },
+    {
+      "id": "nightly",
+      "name": "Nightly",
+      "role": "nightly builds · bug-hunt",
+      "accent": "#bccaf0",
+      "rarity": "mythic",
+      "clip": "assets/agents/nightly.mp4",
+      "idles": [
+        "assets/agents/nightly.mp4",
+        "assets/agents/nightly-idle-2.mp4",
+        "assets/agents/nightly-idle-3.mp4",
+        "assets/agents/nightly-idle-4.mp4"
+      ],
+      "poster": "assets/agents/nightly.jpg",
+      "eat": "assets/agents/nightly-eat.mp4",
+      "free": true,
+      "freeUntil": null,
+      "price": null
+    },
+    {
+      "id": "banana",
+      "name": "Banana",
+      "role": "admin · the 9 to 5",
+      "accent": "#ffdd66",
+      "rarity": "rare",
+      "clip": "assets/agents/banana.mp4",
+      "idles": [
+        "assets/agents/banana.mp4",
+        "assets/agents/banana-idle-2.mp4",
+        "assets/agents/banana-idle-3.mp4"
+      ],
+      "poster": "assets/agents/banana.jpg",
+      "eat": "assets/agents/banana-eat.mp4",
+      "free": false,
+      "freeUntil": null,
+      "price": "$2.99"
+    }
+  ]
+}
